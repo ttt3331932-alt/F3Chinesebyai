@@ -10,3 +10,6 @@ plugins {
 }
 
 rootProject.name = 'F3Chinese'
+
+// Keep the original 1.21.1 root project and add 1.21.8 as an independent build.
+include 'mc1_21_8'
