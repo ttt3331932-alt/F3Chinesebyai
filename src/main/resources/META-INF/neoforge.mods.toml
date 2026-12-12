@@ -1,0 +1,23 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="f3chinese"
+version="1.0.0"
+displayName="F3 中文化"
+description='''仅将 Minecraft F3 调试界面的常见英文标签翻译为简体中文，保留动态数值与原始调试信息。'''
+
+[[dependencies.f3chinese]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.268,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.f3chinese]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="CLIENT"
