@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -32,6 +32,24 @@ jobs:
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: F3Chinese-1.1.0
+          name: F3Chinese-1.2.0
           path: build/libs/*.jar
           if-no-files-found: error
+
+      - name: Create GitHub Release
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[release]')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.2.0
+          name: F3 中文化 1.2.0
+          target_commitish: ${{ github.sha }}
+          generate_release_notes: false
+          body: |
+            ## F3 中文化 1.2.0
+
+            - 保留方块、群系、流体和实体的原始注册 ID。
+            - 在注册 ID 后追加中文名称，例如 `minecraft:plains（平原）`。
+            - 优先调用游戏当前语言环境及模组提供的本地化名称。
+            - 扩展 F3 调试信息标签翻译。
+            - 适用 Minecraft 1.21.1 / NeoForge 21.1.268 / Java 21。
+          files: build/libs/*.jar
