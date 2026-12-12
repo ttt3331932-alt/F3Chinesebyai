@@ -4,9 +4,9 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="f3chinese"
-version="1.1.0"
+version="1.2.0"
 displayName="F3 中文化"
-description='''扩展 Minecraft F3 调试界面的简体中文翻译，覆盖更多世界、区块、性能、硬件及快捷键信息。'''
+description='''扩展 Minecraft F3 调试界面的简体中文翻译，保留注册 ID 并在后面追加游戏当前语言环境中的中文名称。'''
 
 [[dependencies.f3chinese]]
 modId="neoforge"
