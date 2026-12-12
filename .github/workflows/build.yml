@@ -2,7 +2,7 @@ name: Build F3 Chinese
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, mc-1.21.8 ]
   workflow_dispatch:
 
 permissions:
@@ -26,18 +26,18 @@ jobs:
         with:
           gradle-version: '8.14.3'
 
-      - name: Build mod
+      - name: Build mod versions
         run: gradle --no-daemon build
 
-      - name: Upload mod JAR
+      - name: Upload mod JARs
         uses: actions/upload-artifact@v4
         with:
-          name: F3Chinese-1.2.0
-          path: build/libs/*.jar
+          name: F3Chinese-${{ github.ref_name }}
+          path: '**/build/libs/*.jar'
           if-no-files-found: error
 
       - name: Create GitHub Release
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[release]')
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push' && contains(github.event.head_commit.message, '[release]')
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.2.0
