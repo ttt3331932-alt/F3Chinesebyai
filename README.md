@@ -89,7 +89,7 @@ build/libs/
 
 ## 项目
 
-- GitHub 仓库：[ttt3331932-alt/1](https://github.com/ttt3331932-alt/1)
+- GitHub 仓库：[F3 Chinese by ai](https://github.com/ttt3331932-alt/F3Chinesebyai)
 - [版本发布与下载](https://github.com/ttt3331932-alt/1/releases)
 - [构建记录](https://github.com/ttt3331932-alt/1/actions)
 
