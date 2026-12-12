@@ -1,8 +1,8 @@
-name: Build F3 Chinese
+name: Build F3 Chinese 1.21.8
 
 on:
   push:
-    branches: [ main, mc-1.21.8 ]
+    branches: [ mc-1.21.8 ]
   workflow_dispatch:
 
 permissions:
@@ -26,30 +26,31 @@ jobs:
         with:
           gradle-version: '8.14.3'
 
-      - name: Build mod versions
+      - name: Build both configured projects
         run: gradle --no-daemon build
 
-      - name: Upload mod JARs
+      - name: Upload Minecraft 1.21.8 JAR as workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: F3Chinese-${{ github.ref_name }}
-          path: '**/build/libs/*.jar'
+          name: F3Chinese-mc-1.21.8-2.3.0beta
+          path: mc1_21_8/build/libs/*.jar
           if-no-files-found: error
 
-      - name: Create GitHub Release
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push' && contains(github.event.head_commit.message, '[release]')
+      - name: Create GitHub Release and upload JAR
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[release]')
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.0
-          name: F3 中文化 1.2.0
+          tag_name: v2.3.0beta
+          name: F3 中文化 2.3.0beta（Minecraft 1.21.8）
           target_commitish: ${{ github.sha }}
           generate_release_notes: false
           body: |
-            ## F3 中文化 1.2.0
+            ## F3 中文化 2.3.0beta
 
-            - 保留方块、群系、流体和实体的原始注册 ID。
-            - 在注册 ID 后追加中文名称，例如 `minecraft:plains（平原）`。
-            - 优先调用游戏当前语言环境及模组提供的本地化名称。
-            - 扩展 F3 调试信息标签翻译。
-            - 适用 Minecraft 1.21.1 / NeoForge 21.1.268 / Java 21。
-          files: build/libs/*.jar
+            - 适用 Minecraft Java 1.21.8
+            - NeoForge 21.8.57
+            - Java 21
+            - 1.21.8 为独立版本，保留 1.21.1 项目。
+            - 本次为 Beta 版本。
+            - 自动构建并上传 JAR；自动构建成功不代表已完成游戏内实机测试。
+          files: mc1_21_8/build/libs/*.jar
