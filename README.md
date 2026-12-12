@@ -1,95 +1,77 @@
 # F3 中文化
 
-**Minecraft Java 版 F3 调试屏幕简体中文化模组**  
-面向 Minecraft 1.21.1 + NeoForge 21.1.268，客户端运行。
+**Minecraft Java Edition F3 调试屏幕简体中文化模组**
 
-本模组的目标是让 F3 调试屏幕中的信息更容易阅读，同时保留原始技术标识，方便玩家查找资料、排查问题和输入指令。
+F3 中文化用于将 Minecraft Java 版调试屏幕（F3）中的英文信息转换为简体中文，同时保留原始技术标识，方便查阅资料、排查问题和使用命令。
 
-## 功能
+- **仅处理 F3 调试屏幕**，不修改游戏其他界面。
+- **保留注册 ID**，并在可识别的方块、群系、流体和实体 ID 后追加中文名称。
+- **使用游戏及模组已有的本地化文本**，不调用在线翻译服务。
+- **客户端模组**，安装在需要显示中文 F3 信息的客户端。
 
-- 将 F3 调试屏幕中已覆盖的英文标签翻译为简体中文。
-- 对可识别的群系、目标方块、目标流体和目标实体注册 ID，尝试追加游戏当前语言环境中的本地化名称。
-- 保留原始命名空间和注册 ID，不把可用于指令的 ID 替换掉。
-- 中文名称采用全角括号追加，例如：
-  - `minecraft:plains（平原）`
-  - `minecraft:air（空气）`
-  - `create:andesite_casing（安山岩机壳）`
-- 优先读取 Minecraft 或模组提供的本地化名称，不调用在线翻译服务。
-- 只修改 F3 调试屏幕，不翻译游戏其他界面。
+## 下载
+
+前往 [GitHub Releases](https://github.com/ttt3331932-alt/F3Chinesebyai/releases) 下载对应 Minecraft 版本的文件。
+
+| Minecraft 版本 | 发布版本 | 加载器 | 下载 |
+|---|---|---|---|
+| 1.21.8 | 2.2.0 | NeoForge 21.8.57 | [F3Chinese-mc-1.21.8.4.zip](https://github.com/ttt3331932-alt/F3Chinesebyai/releases/download/v2.2.0/F3Chinese-mc-1.21.8.4.zip) |
+| 1.21.1 | 1.2.0 | NeoForge 21.1.268 | [F3Chinese-1.2.0.jar](https://github.com/ttt3331932-alt/F3Chinesebyai/releases/download/v1.2.0/F3Chinese-1.2.0.jar) |
+
+**请按游戏版本选择文件，不要混用不同 Minecraft 版本的模组。**
+
+1.21.8 的发布文件为 ZIP 压缩包，请先解压，再将其中对应的 JAR 放入实例的 `mods` 文件夹。1.21.1 可直接将 JAR 放入 `mods` 文件夹。
+
+## 功能说明
+
+### F3 信息中文化
+
+将已覆盖的 F3 调试信息标签翻译为简体中文，涉及世界、区块、实体、渲染和运行时等调试信息。
+
+### 注册 ID 中文名称
+
+对模组能够识别的群系、目标方块、目标流体和目标实体注册 ID，尝试追加当前游戏语言环境提供的中文名称。
+
+例如：
+
+- `minecraft:plains（平原）`
+- `minecraft:air（空气）`
+- `create:andesite_casing（安山岩机壳）`
+
+原始注册 ID 会保留，不会被中文名称替换。
 
 ## 兼容性
 
-| 项目 | 版本 |
-|---|---|
-| Minecraft Java Edition | 1.21.1 |
-| NeoForge | 21.1.268 或兼容的 21.1 版本 |
-| Java | 21 |
-| 模组版本 | 1.2.0 |
+| 项目 | Minecraft 1.21.8 版本 | Minecraft 1.21.1 版本 |
+|---|---|---|
+| Minecraft Java Edition | 1.21.8 | 1.21.1 |
+| Mod Loader | NeoForge 21.8.57 | NeoForge 21.1.268 |
+| Java | 21 | 21 |
+| 模组发布版本 | 2.2.0（Release 标签） | 1.2.0 |
 
-这是客户端模组。请安装在需要显示中文 F3 信息的客户端实例中。
+1.21.8 是额外增加的独立兼容版本，原有 1.21.1 版本源码与构建配置保留，不以 1.21.8 替换。
 
-## 安装
+## 已知限制
 
-1. 从 [Releases](https://github.com/ttt3331932-alt/1/releases) 下载最新版本的 JAR。
-2. 将 JAR 文件放入 Minecraft 实例的 `mods` 文件夹。
-3. 使用 Minecraft 1.21.1、NeoForge 21.1.268 和 Java 21 启动游戏。
-4. 进入世界后按 F3 查看调试屏幕。
+- 翻译范围取决于 F3 实际输出内容和当前匹配规则，不代表所有原版或第三方模组文本都已覆盖。
+- 第三方模组自行绘制的调试文本可能无法自动翻译。
+- 如果游戏或模组没有提供对应语言的本地化名称，就不会追加该名称。
+- 坐标、数值、版本号、硬件信息和注册 ID 等诊断内容会保留原样。
 
-不要把下载得到的 ZIP 压缩包直接放进 `mods` 文件夹；需要先解压并使用其中的 JAR。
+## 构建与源码
 
-## 版本记录
+项目使用 Gradle、ModDevGradle 和 Java 21。GitHub Actions 用于自动构建。
 
-### 1.2.0
+- [源码仓库](https://github.com/ttt3331932-alt/F3Chinesebyai)
+- [GitHub Actions 构建记录](https://github.com/ttt3331932-alt/F3Chinesebyai/actions)
+- [全部版本与下载](https://github.com/ttt3331932-alt/F3Chinesebyai/releases)
+- [MIT License](https://github.com/ttt3331932-alt/F3Chinesebyai/blob/main/LICENSE)
 
-- 扩展 F3 调试文本翻译。
-- 为可识别的群系、目标方块、目标流体和目标实体注册 ID 追加本地化名称。
-- 保留原始 ID，并以 `原始ID（中文名称）` 的形式显示。
-- 优先使用游戏和模组当前语言环境提供的翻译。
+## 问题反馈
 
-### 1.1.0
+提交问题时，请尽量提供：
 
-- 扩展 F3 调试信息标签覆盖范围。
-- 补充世界、区块、实体、渲染和运行时等信息的中文标签。
-
-### 1.0.0
-
-- 初始版本，提供基础 F3 调试文本翻译。
-
-## 当前范围与已知限制
-
-- 翻译覆盖取决于 F3 实际输出文本和本模组当前的匹配规则，并不意味着所有原版或第三方模组添加的文本都已覆盖。
-- 注册名称追加目前针对代码中明确识别的 F3 内容类型；第三方模组自行绘制的调试文本可能无法自动处理。
-- 如果模组没有提供当前语言环境下的本地化名称，名称可能不会追加。
-- 坐标、数值、版本号、硬件型号和注册 ID 等诊断信息会保留原样。
-- 本项目不提供在线翻译，也不会连接外部翻译服务。
-
-## 构建
-
-项目使用 Gradle、ModDevGradle 和 Java 21。仓库中的 GitHub Actions 工作流会在推送到 `main` 分支时自动构建模组。
-
-本地构建命令：
-
-```bash
-gradle --no-daemon build
-```
-
-构建产物位于：
-
-```
-build/libs/
-```
-
-## 反馈与问题报告
-
-报告问题时，请尽量附上：
-
-- Minecraft、NeoForge、Java 和本模组的版本。
-- 是否同时安装了其他会修改 F3 调试屏幕的模组。
-- F3 屏幕截图；如果是崩溃问题，请附上相关日志。
-
-## 项目
-
-- GitHub 仓库：[F3 Chinese by ai](https://github.com/ttt3331932-alt/F3Chinesebyai)
-- [版本发布与下载](https://github.com/ttt3331932-alt/1/releases)
-- [构建记录](https://github.com/ttt3331932-alt/1/actions)
+- Minecraft、NeoForge、Java 和模组版本；
+- 是否安装了其他会修改 F3 调试屏幕的模组；
+- F3 屏幕截图；若为崩溃问题，请附上相关日志。
 
