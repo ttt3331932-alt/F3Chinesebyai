@@ -11,7 +11,7 @@ F3 中文化用于本地化 Minecraft Java 版调试屏幕（F3）中的可读�
 - **优先使用游戏及模组已有的本地化文本**，不调用在线翻译服务。
 - **客户端模组**，安装在需要显示本地化 F3 信息的客户端。
 
-## 开发版本
+## 当前版本
 
 | Minecraft 版本 | 当前开发版本 | 加载器 |
 |---|---|---|
@@ -22,14 +22,14 @@ F3 中文化用于本地化 Minecraft Java 版调试屏幕（F3）中的可读�
 
 ## 下载
 
-开发版本尚未作为新 Release 发布。当前公开下载仍为此前的稳定构建：
+以下为当前公开 Beta 版本下载：
 
 | Minecraft 版本 | 当前公开下载 | 文件 |
 |---|---|---|
-| 1.21.1 | 1.2.0 | [F3Chinese-1.2.0.jar](https://github.com/ttt3331932-alt/F3Chinesebyai/releases/download/v1.2.0/F3Chinese-1.2.0.jar) |
-| 1.21.8 | 2.2.0 | [F3Chinese-mc-1.21.8.4.zip](https://github.com/ttt3331932-alt/F3Chinesebyai/releases/download/v2.2.0/F3Chinese-mc-1.21.8.4.zip) |
+| 1.21.1 | **1.3.0beta** | [F3Chinese-1.3.0beta.jar](https://github.com/ttt3331932-alt/F3Chinesebyai/releases/download/v1.3.0beta/F3Chinese-1.3.0beta.jar) |
+| 1.21.8 | **2.3.0beta** | [F3Chinese-1.21.8-2.3.0beta.jar](https://github.com/ttt3331932-alt/F3Chinesebyai/releases/download/v2.3.0beta/F3Chinese-1.21.8-2.3.0beta.jar) |
 
-1.21.8 的公开发布文件为 ZIP 压缩包，请先解压，再将其中对应的 JAR 放入实例的 `mods` 文件夹。1.21.1 可直接将 JAR 放入 `mods` 文件夹。
+两个版本均为 JAR 文件，下载后直接放入对应实例的 `mods` 文件夹。
 
 **请按游戏版本选择文件，不要混用不同 Minecraft 版本的模组。**
 
