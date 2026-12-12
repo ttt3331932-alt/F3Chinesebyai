@@ -1,6 +1,14 @@
 package cn.f3chinese.client;
 
 import cn.f3chinese.F3Chinese;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.biome.Biome;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -8,14 +16,23 @@ import net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
- * Translates the human-readable labels in the F3 debug overlay.
- * Dynamic values, registry identifiers, resource locations and hardware names
- * are deliberately retained so the diagnostic information remains usable.
+ * Translates F3 labels and appends localized registry names without changing
+ * the original identifiers, so the displayed IDs remain usable in commands.
  */
 @EventBusSubscriber(modid = F3Chinese.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
 public final class DebugTextTranslator {
+    private static final Pattern RESOURCE_LOCATION =
+        Pattern.compile("(?<![A-Za-z0-9_.-])([a-z0-9_.-]+:[a-z0-9_./-]+)");
+
+    private enum RegistryKind {
+        BLOCK, FLUID, ENTITY, ITEM, BIOME
+    }
+
     private static final Map<String, String> LABELS = Map.ofEntries(
         // Position and world
         Map.entry("XYZ: ", "世界坐标："),
@@ -116,14 +133,116 @@ public final class DebugTextTranslator {
     }
 
     private static void translateLines(List<String> lines) {
+        RegistryKind nextLineKind = null;
+
         for (int i = 0; i < lines.size(); i++) {
             String original = lines.get(i);
-            for (Map.Entry<String, String> entry : LABELS.entrySet()) {
-                if (original.startsWith(entry.getKey())) {
-                    lines.set(i, entry.getValue() + original.substring(entry.getKey().length()));
-                    break;
-                }
+            String translated = translateLabel(original);
+
+            RegistryKind kind = nextLineKind;
+            nextLineKind = null;
+
+            if (original.startsWith("Targeted Block: ")) {
+                nextLineKind = RegistryKind.BLOCK;
+            } else if (original.startsWith("Targeted Fluid: ")) {
+                nextLineKind = RegistryKind.FLUID;
+            } else if (original.startsWith("Targeted Entity: ")) {
+                nextLineKind = RegistryKind.ENTITY;
+            }
+
+            if (original.startsWith("Biome: ")) {
+                translated = appendLocalizedIds(translated, RegistryKind.BIOME);
+            } else if (kind != null) {
+                translated = appendLocalizedIds(translated, kind);
+            }
+
+            if (!translated.equals(original)) {
+                lines.set(i, translated);
             }
         }
+    }
+
+    private static String translateLabel(String line) {
+        for (Map.Entry<String, String> entry : LABELS.entrySet()) {
+            if (line.startsWith(entry.getKey())) {
+                return entry.getValue() + line.substring(entry.getKey().length());
+            }
+        }
+        return line;
+    }
+
+    private static String appendLocalizedIds(String line, RegistryKind kind) {
+        Matcher matcher = RESOURCE_LOCATION.matcher(line);
+        StringBuffer result = new StringBuffer();
+
+        while (matcher.find()) {
+            String id = matcher.group(1);
+            String localizedName = getLocalizedName(id, kind);
+            String replacement = id;
+
+            if (localizedName != null && !localizedName.isBlank()
+                && !localizedName.equals(id) && !localizedName.equals(translationKeyFor(id, kind))
+                && !line.startsWith(id + "（")) {
+                replacement = id + "（" + localizedName + "）";
+            }
+
+            matcher.appendReplacement(result, Matcher.quoteReplacement(replacement));
+        }
+
+        matcher.appendTail(result);
+        return result.toString();
+    }
+
+    private static String getLocalizedName(String idText, RegistryKind kind) {
+        ResourceLocation id = ResourceLocation.tryParse(idText);
+        if (id == null) {
+            return null;
+        }
+
+        try {
+            switch (kind) {
+                case BLOCK:
+                    return BuiltInRegistries.BLOCK.getOptional(id)
+                        .map(Block::getName).map(Component::getString).orElse(null);
+                case FLUID:
+                    return BuiltInRegistries.FLUID.getOptional(id)
+                        .map(Fluid::getFluidType)
+                        .map(type -> type.getDescription().getString()).orElse(null);
+                case ENTITY:
+                    return BuiltInRegistries.ENTITY_TYPE.getOptional(id)
+                        .map(EntityType::getDescription).map(Component::getString).orElse(null);
+                case ITEM:
+                    return BuiltInRegistries.ITEM.getOptional(id)
+                        .map(item -> item.getName(new ItemStack(item)))
+                        .map(Component::getString).orElse(null);
+                case BIOME:
+                    if (BuiltInRegistries.BIOME.getOptional(id).isEmpty()) {
+                        return null;
+                    }
+                    String key = translationKeyFor(idText, kind);
+                    String value = Component.translatable(key).getString();
+                    return value.equals(key) ? null : value;
+                default:
+                    return null;
+            }
+        } catch (RuntimeException ignored) {
+            return null;
+        }
+    }
+
+    private static String translationKeyFor(String id, RegistryKind kind) {
+        ResourceLocation location = ResourceLocation.tryParse(id);
+        if (location == null) {
+            return id;
+        }
+        String prefix;
+        switch (kind) {
+            case BIOME:
+                prefix = "biome.";
+                break;
+            default:
+                return id;
+        }
+        return prefix + location.getNamespace() + "." + location.getPath().replace('/', '.');
     }
 }
