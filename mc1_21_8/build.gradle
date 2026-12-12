@@ -14,7 +14,7 @@ java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)
 }
 
-// Reuse the existing implementation without copying or modifying 1.21.1 sources.
+// Keep 1.21.8 event registration isolated from the original 1.21.1 sources.
 sourceSets {
     main {
         java.srcDirs = ['src/main/java']
