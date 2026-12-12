@@ -32,7 +32,6 @@ public final class DebugTextTranslator {
         Map.entry("Targeted Block: ", "目标方块："),
         Map.entry("Targeted Fluid: ", "目标流体："),
         Map.entry("Targeted Entity: ", "目标实体："),
-        Map.entry("Block: ", "方块："),
         Map.entry("Fluid: ", "流体："),
         Map.entry("Light: ", "光照："),
         Map.entry("Height: ", "高度："),
@@ -83,12 +82,9 @@ public final class DebugTextTranslator {
         Map.entry("OpenGL: ", "图形接口："),
 
         // Common modded renderer/debug labels
-        Map.entry("Chunks: ", "区块："),
         Map.entry("Section: ", "区段："),
         Map.entry("Visible: ", "可见："),
         Map.entry("Rendered: ", "已渲染："),
-        Map.entry(" culled: ", " 已剔除："),
-        Map.entry("Entities: ", "实体："),
         Map.entry("Shaders: ", "着色器："),
         Map.entry("Shadow: ", "阴影："),
         Map.entry("Draw calls: ", "绘制调用："),
