@@ -1,4 +1,4 @@
-name: Build F3 Chinese
+name: Build F3 Chinese 1.21.1
 
 on:
   push:
@@ -26,30 +26,30 @@ jobs:
         with:
           gradle-version: '8.14.3'
 
-      - name: Build mod
+      - name: Build Minecraft 1.21.1 mod
         run: gradle --no-daemon build
 
-      - name: Upload mod JAR
+      - name: Upload mod JAR as workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: F3Chinese-1.2.0
+          name: F3Chinese-mc-1.21.1-1.3.0beta
           path: build/libs/*.jar
           if-no-files-found: error
 
-      - name: Create GitHub Release
+      - name: Create GitHub Release and upload JAR
         if: github.event_name == 'push' && contains(github.event.head_commit.message, '[release]')
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.0
-          name: F3 中文化 1.2.0
+          tag_name: v1.3.0beta
+          name: F3 中文化 1.3.0beta（Minecraft 1.21.1）
           target_commitish: ${{ github.sha }}
           generate_release_notes: false
           body: |
-            ## F3 中文化 1.2.0
+            ## F3 中文化 1.3.0beta
 
-            - 保留方块、群系、流体和实体的原始注册 ID。
-            - 在注册 ID 后追加中文名称，例如 `minecraft:plains（平原）`。
-            - 优先调用游戏当前语言环境及模组提供的本地化名称。
-            - 扩展 F3 调试信息标签翻译。
-            - 适用 Minecraft 1.21.1 / NeoForge 21.1.268 / Java 21。
+            - 适用 Minecraft Java 1.21.1
+            - NeoForge 21.1.268
+            - Java 21
+            - 本次为 Beta 版本。
+            - 自动构建并上传 JAR；自动构建成功不代表已完成游戏内实机测试。
           files: build/libs/*.jar
