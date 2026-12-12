@@ -16,7 +16,6 @@ import net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -216,9 +215,6 @@ public final class DebugTextTranslator {
                         .map(item -> item.getName(new ItemStack(item)))
                         .map(Component::getString).orElse(null);
                 case BIOME:
-                    if (BuiltInRegistries.BIOME.getOptional(id).isEmpty()) {
-                        return null;
-                    }
                     String key = translationKeyFor(idText, kind);
                     String value = Component.translatable(key).getString();
                     return value.equals(key) ? null : value;
