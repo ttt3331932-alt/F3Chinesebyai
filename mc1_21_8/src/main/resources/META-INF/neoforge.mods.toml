@@ -1,0 +1,23 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="f3chinese"
+version="1.2.0"
+displayName="F3 中文化"
+description='''扩展 Minecraft F3 调试界面的简体中文翻译，保留注册 ID 并在后面追加游戏当前语言环境中的中文名称。'''
+
+[[dependencies.f3chinese]]
+modId="neoforge"
+type="required"
+versionRange="[21.8.57,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.f3chinese]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.8]"
+ordering="NONE"
+side="CLIENT"
